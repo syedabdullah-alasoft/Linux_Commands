@@ -1,0 +1,44 @@
+To create Sub directories
+mkdir -p src/app/Pages/{HomePage,Footer,ABout,Header,Contact}
+
+To View Sub directories
+ls -R src
+
+Create Sub Dir files
+ls | xargs -I {} touch {}/<filename>.js
+ls src/app/Pages | xargs -I {} touch src/app/Pages/{}/page.jsx
+
+Delete Sub Dir files
+ls | xargs -I {} rm {}/<filename>.js
+ls src/app/Pages | xargs -I {} rm src/app/Pages/{}/page.jsx
+
+Show the Number of lines from Top and Tail
+head -n 100 <filename>.<exe>
+tail -n 100 <filename>.<exe>
+
+Find files with Path
+find ./src -name "page.jsx"
+find . -type f -name "*.js"
+find . -type d -name "app" 
+
+To check Sockets Connect and Look for ports
+ss -tuln
+
+Sort w.r.t Numeber/Aphabet
+ps aux | sort -k4
+ps aux | sort -k4 -r
+
+Print Unique Rows
+ps aux | uniq
+
+Run any Commands on file output
+find ./myapp -type f -name "*.yaml" -exec cat {} \;
+find ./myapp -type f -name "*.yaml" | xargs -I {} cat {}
+find ./myapp -type d -name "node_modules" | xargs -I {} rm -r {}
+
+Copy Exact File Structure
+rsync -r myapp/ "../../mnt/c/Users/UA/Desktop/Workers Deployment"
+cp -r myapp "../../mnt/c/Users/UA/Desktop/Workers Deployment"
+
+
+
